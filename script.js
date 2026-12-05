@@ -221,58 +221,72 @@ if (imagePreviewLinks.length && typeof imagePreview.showModal === 'function') {
   }
 }
 
-const caseNavigation = document.querySelector('.portfolio-robotrace .case-section-nav');
-if (caseNavigation) {
-  const marker = document.querySelector('.case-section-marker');
+function initializeCaseNavigation(caseNavigation) {
   const caseContent = caseNavigation.parentElement;
+  const marker = caseContent.querySelector('.case-section-marker');
   const siteNavigation = document.querySelector('.nav');
   const row = caseNavigation.querySelector('ul');
   const destinations = [...row.querySelectorAll('a')].map(link => ({
     link,
     section: document.getElementById(link.hash.slice(1))
-  }));
+  })).filter(({section}) => section);
+  if (!destinations.length) return;
+
   let activeLink;
   let scheduled = false;
+  row.querySelectorAll('[aria-current]').forEach(link => link.removeAttribute('aria-current'));
+
+  function horizontalScroll() {
+    const maximum = Math.max(0, row.scrollWidth - row.clientWidth);
+    // Safari can report offsets outside the scroll range during elastic touch scrolling.
+    return {maximum, left: Math.min(maximum, Math.max(0, row.scrollLeft))};
+  }
 
   function updateOverflowHint() {
-    caseNavigation.toggleAttribute('data-offscreen-left', row.scrollLeft > 1);
-    caseNavigation.toggleAttribute('data-offscreen-right', row.scrollLeft + row.clientWidth < row.scrollWidth - 1);
+    const {maximum, left} = horizontalScroll();
+    caseNavigation.toggleAttribute('data-offscreen-left', left > 1);
+    caseNavigation.toggleAttribute('data-offscreen-right', maximum - left > 1);
   }
 
   function revealLink(link) {
+    const {maximum, left} = horizontalScroll();
     const rowBounds = row.getBoundingClientRect();
     const linkBounds = link.getBoundingClientRect();
-    const gutter = 16;
+    const gutter = 4;
+    let destination = left;
     if (linkBounds.left < rowBounds.left + gutter) {
-      row.scrollLeft += linkBounds.left - rowBounds.left - gutter;
+      destination += linkBounds.left - rowBounds.left - gutter;
     } else if (linkBounds.right > rowBounds.right - gutter) {
-      row.scrollLeft += linkBounds.right - rowBounds.right + gutter;
+      destination += linkBounds.right - rowBounds.right + gutter;
     }
+    row.scrollLeft = Math.max(0, Math.min(maximum, destination));
+    updateOverflowHint();
   }
 
   function updateCaseNavigation() {
     scheduled = false;
     const siteBottom = siteNavigation.getBoundingClientRect().bottom;
-    const stickyBottom = siteBottom + caseNavigation.getBoundingClientRect().height;
+    const readingLine = siteBottom + caseNavigation.offsetHeight + 14;
     const markerTop = marker.getBoundingClientRect().top;
     const started = markerTop <= siteBottom + 1;
-    caseNavigation.classList.toggle('is-near-site-nav', markerTop < siteBottom + 24);
     const caseBottom = caseContent.getBoundingClientRect().bottom;
+    // The footer may be shorter than the available scroll distance.
     const atPageEnd = document.documentElement.scrollHeight - window.innerHeight - window.scrollY <= 2;
-    // A short footer can end the scroll before the sticky bar reaches its CSS boundary.
     const released = started && atPageEnd;
+
+    caseNavigation.classList.toggle('is-near-site-nav', markerTop < siteBottom + 24);
     caseNavigation.classList.toggle('is-released', released);
     caseNavigation.classList.toggle('is-stuck', started && !released && caseBottom > siteBottom);
 
-    // Use one reading line so adjacent sections never compete for the active state.
+    // The last section start above the reading line wins in either scroll direction.
     let current;
-    if (caseBottom > stickyBottom) {
+    if (markerTop <= readingLine && caseBottom > siteBottom) {
+      current = destinations[0].link;
       for (const {link, section} of destinations) {
-        if (section.getBoundingClientRect().top > stickyBottom + 14) break;
+        if (section.getBoundingClientRect().top > readingLine) break;
         current = link;
       }
     }
-    if (started && !current && caseBottom > stickyBottom) current = destinations[0].link;
     if (current !== activeLink) {
       activeLink?.removeAttribute('aria-current');
       activeLink = current;
@@ -290,13 +304,19 @@ if (caseNavigation) {
     requestAnimationFrame(updateCaseNavigation);
   }
 
-  row.addEventListener('scroll', updateOverflowHint, {passive: true});
-  window.addEventListener('scroll', scheduleCaseNavigation, {passive: true});
-  window.addEventListener('resize', () => {
+  function handleResize() {
     if (activeLink) revealLink(activeLink);
     scheduleCaseNavigation();
-  });
+  }
+
+  row.addEventListener('scroll', updateOverflowHint, {passive: true});
+  window.addEventListener('scroll', scheduleCaseNavigation, {passive: true});
+  window.addEventListener('resize', handleResize);
+  window.visualViewport?.addEventListener('resize', handleResize);
+  if ('ResizeObserver' in window) new ResizeObserver(handleResize).observe(row);
   window.addEventListener('hashchange', scheduleCaseNavigation);
   window.addEventListener('pageshow', scheduleCaseNavigation);
   scheduleCaseNavigation();
 }
+
+document.querySelectorAll('.portfolio-robotrace .case-section-nav').forEach(initializeCaseNavigation);
