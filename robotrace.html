@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="RobotRace — a Unity gameplay development internship case study by Jay Yu-Che Tsai.">
+<title>RobotRace — Jay Yu-Che Tsai</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="canonical" href="https://jaytsaiportfolio.vercel.app/robotrace.html">
+<meta name="theme-color" content="#171717">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<nav class="nav"><div class="container nav-inner">
+  <a class="brand" href="index.html">← JAY YU-CHE TSAI</a>
+  <div class="nav-links"><a href="index.html#work">Projects</a><a href="index.html#about">About</a><a href="index.html#contact">Contact</a></div>
+</div></nav>
+
+<main>
+<header class="project-hero-redesign">
+  <div class="container">
+    <div class="eyebrow">Gameplay Development Internship · Unity</div>
+    <h1>RobotRace</h1>
+    <p class="lead">Tuning aerial boost timing and making trackside encounters readable from the racer’s point of view.</p>
+    <div class="project-role-line">Gameplay Implementation · Encounter Iteration · Designer Tools</div>
+  </div>
+</header>
+
+<section class="case">
+  <div class="container project-overview-grid">
+    <div>
+      <div class="eyebrow">Flight Boost Hoops</div>
+      <h2>Give each hoop a chance to matter.</h2>
+    </div>
+    <div class="overview-copy">
+      <p>I took over the tuning pass for aerial boost hoops. The target was for a boost to wear off just before the racer reached the next hoop, so hitting that hoop would give a distinct burst of speed.</p>
+      <p>I looked at boost duration alongside the travel time between consecutive hoops. This framed the tuning decision around two variables: how long the boost lasts and how far apart the hoops sit on the flight path.</p>
+    </div>
+  </div>
+</section>
+
+<section class="case">
+  <div class="container project-overview-grid">
+    <div>
+      <div class="eyebrow">Watchman Encounters</div>
+      <h2>Make the attack visible on approach.</h2>
+    </div>
+    <div class="overview-copy">
+      <p>I repositioned two Watchmen using racer point-of-view shots, and staged the third to rise from lava. In the Unity test scene, I hooked up animations for the rise, the hand raise before a missile launch, and the defeat reaction.</p>
+      <p>Race footage exposed two timing problems. A road crest hid part of the lava rise, and a weapon pickup landed so late that the racer was already past the Watchman by the time they collected it. Those observations guided the next pass on sightlines and pickup placement.</p>
+    </div>
+  </div>
+</section>
+
+<section class="case">
+  <div class="container">
+    <div class="section-head project-section-head">
+      <div><div class="eyebrow">Unity Tools</div><h2>Support faster iteration.</h2></div>
+    </div>
+    <div class="balanced-feature-grid">
+      <article class="balanced-feature-card">
+        <h3>Camera Tool</h3>
+        <p>I built a Unity camera tool to support camera setup and iteration.</p>
+      </article>
+      <article class="balanced-feature-card">
+        <h3>Gameplay Validation</h3>
+        <p>I built a gameplay validation tool to support repeatable checks during development.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="project-next"><div class="container project-next-inner">
+  <h2>Selected Projects</h2>
+  <a class="text-link" href="index.html#work">View all projects <span aria-hidden="true">↗</span></a>
+</div></section>
+</main>
+
+<footer class="footer"><div class="container footer-inner"><a href="index.html">← Back to portfolio</a><span>© 2026 Jay Yu-Che Tsai</span></div></footer>
+</body>
+</html>
