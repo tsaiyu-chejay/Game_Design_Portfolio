@@ -43,7 +43,7 @@ if (imagePreviewLinks.length && typeof imagePreview.showModal === 'function') {
   imagePreview.className = 'image-preview-dialog';
   imagePreview.setAttribute('aria-label', 'Image preview');
   imagePreview.innerHTML = `
-    <button type="button" class="image-preview-close" aria-label="Close image preview" autofocus>×</button>
+    <button type="button" class="image-preview-close" aria-label="Close image preview" autofocus></button>
     <img class="image-preview-image" alt="">
   `;
   document.body.append(imagePreview);
