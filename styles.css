@@ -487,9 +487,14 @@ h2{font-size:clamp(32px,4vw,52px);letter-spacing:-.035em;margin:0}
 .unrealtor-actions{margin-top:26px}
 
 
-.hoop-planner-figure{margin-top:32px}
-.hoop-planner-images{display:grid;grid-template-columns:minmax(0,1.85fr) minmax(0,1fr);gap:16px;align-items:center}
-.hoop-planner-images img{height:auto}
-@media(max-width:700px){
-  .hoop-planner-images{grid-template-columns:1fr}
+#hoop-placement-tools .hoop-planner-intro{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:48px;align-items:center}
+#hoop-placement-tools .hoop-planner-copy{margin-top:20px}
+#hoop-placement-tools .hoop-planner-copy p:last-child{margin-bottom:0}
+#hoop-placement-tools .hoop-planner-editor{text-align:center}
+#hoop-placement-tools .hoop-planner-editor a{display:block;width:min(100%,204px);margin-inline:auto}
+#hoop-placement-tools .balanced-case-media img{height:auto}
+#hoop-placement-tools .hoop-planner-scene{margin-top:32px}
+#hoop-placement-tools figcaption{max-width:none}
+@media(max-width:760px){
+  #hoop-placement-tools .hoop-planner-intro{grid-template-columns:1fr;gap:28px}
 }
