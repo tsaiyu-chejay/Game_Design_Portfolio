@@ -35,6 +35,13 @@
     <div class="overview-copy">
       <p>I took over the tuning pass for aerial boost hoops. The target was for a boost to wear off just before the racer reached the next hoop, so hitting that hoop would give a distinct burst of speed.</p>
       <p>I looked at boost duration alongside the travel time between consecutive hoops. This framed the tuning decision around two variables: how long the boost lasts and how far apart the hoops sit on the flight path.</p>
+      <figure class="balanced-case-media">
+        <video controls playsinline preload="none" poster="assets/robotrace-hollywood.jpg" aria-label="Hollywood shortcut boost-hoop playtest">
+          <source src="assets/robotrace-hollywood.mp4" type="video/mp4">
+          <a href="assets/robotrace-hollywood.mp4">Download the gameplay recording</a>
+        </video>
+        <figcaption>The Hollywood shortcut playtest shows consecutive hoop crossings. The validation overlay records crossings 0.80 s and 1.10 s after the previous boost expired.</figcaption>
+      </figure>
     </div>
   </div>
 </section>
@@ -46,8 +53,15 @@
       <h2>Make the attack visible on approach.</h2>
     </div>
     <div class="overview-copy">
-      <p>I repositioned two Watchmen using racer point-of-view shots, and staged the third to rise from lava. In the Unity test scene, I hooked up animations for the rise, the hand raise before a missile launch, and the defeat reaction.</p>
+      <p>I repositioned two Watchmen using racer point-of-view shots, and staged Watchman 2 to rise from lava. In the Unity test scene, I hooked up animations for the rise, the hand raise before a missile launch, and the defeat reaction.</p>
       <p>Race footage exposed two timing problems. A road crest hid part of the lava rise, and a weapon pickup landed so late that the racer was already past the Watchman by the time they collected it. Those observations guided the next pass on sightlines and pickup placement.</p>
+      <figure class="balanced-case-media">
+        <video controls playsinline preload="none" poster="assets/robotrace-watchman-2.jpg" aria-label="Watchman 2 lava encounter">
+          <source src="assets/robotrace-watchman-2.mp4" type="video/mp4">
+          <a href="assets/robotrace-watchman-2.mp4">Download the gameplay recording</a>
+        </video>
+        <figcaption>Watchman 2 rises beside the track on the racer’s first lap. The racer crests the road as the Watchman raises its arm and the incoming missile warning appears.</figcaption>
+      </figure>
     </div>
   </div>
 </section>
@@ -61,6 +75,13 @@
       <article class="balanced-feature-card">
         <h3>Camera Tool</h3>
         <p>I built a Unity camera tool to support camera setup and iteration.</p>
+      <figure class="balanced-case-media">
+        <video controls playsinline preload="none" poster="assets/robotrace-camera.jpg" aria-label="Flight-to-landing camera comparison">
+          <source src="assets/robotrace-camera.mp4" type="video/mp4">
+          <a href="assets/robotrace-camera.mp4">Download the gameplay recording</a>
+        </video>
+        <figcaption>A side-by-side playtest compares the original and updated camera framing through a flight-to-landing transition.</figcaption>
+      </figure>
       </article>
       <article class="balanced-feature-card">
         <h3>Gameplay Validation</h3>
