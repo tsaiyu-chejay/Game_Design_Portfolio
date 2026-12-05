@@ -235,7 +235,8 @@ if (caseNavigation) {
   let scheduled = false;
 
   function updateOverflowHint() {
-    caseNavigation.toggleAttribute('data-at-end', row.scrollLeft + row.clientWidth >= row.scrollWidth - 1);
+    caseNavigation.toggleAttribute('data-offscreen-left', row.scrollLeft > 1);
+    caseNavigation.toggleAttribute('data-offscreen-right', row.scrollLeft + row.clientWidth < row.scrollWidth - 1);
   }
 
   function revealLink(link) {
@@ -253,7 +254,9 @@ if (caseNavigation) {
     scheduled = false;
     const siteBottom = siteNavigation.getBoundingClientRect().bottom;
     const stickyBottom = siteBottom + caseNavigation.getBoundingClientRect().height;
-    const started = marker.getBoundingClientRect().top <= siteBottom + 1;
+    const markerTop = marker.getBoundingClientRect().top;
+    const started = markerTop <= siteBottom + 1;
+    caseNavigation.classList.toggle('is-near-site-nav', markerTop < siteBottom + 24);
     const caseBottom = caseContent.getBoundingClientRect().bottom;
     const atPageEnd = document.documentElement.scrollHeight - window.innerHeight - window.scrollY <= 2;
     // A short footer can end the scroll before the sticky bar reaches its CSS boundary.

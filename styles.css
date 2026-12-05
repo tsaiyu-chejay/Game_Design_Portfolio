@@ -718,10 +718,35 @@ html:has(.image-preview-dialog[open]){overflow:hidden}
   .portfolio-robotrace .case-section-content{padding-top:24px}
   .portfolio-robotrace .case-section-label{position:absolute;left:0;bottom:calc(100% + 2px)}
   .portfolio-robotrace .case-section-nav ul{gap:12px;padding-right:18px}
-  .portfolio-robotrace .case-section-nav:not([data-at-end])::after{
-    content:"";position:absolute;inset:0 0 1px auto;width:26px;
-    background:linear-gradient(to right,transparent,var(--bg) 77%);pointer-events:none
-  }
 }
 
 .portfolio-robotrace .case-section-nav.is-released{visibility:hidden}
+
+/* Reading and interaction refinements for the visual pilot. */
+.portfolio-pilot{--body-copy:#b8b4ac}
+.portfolio-home :is(.section-copy,.feature-info p,.about-copy>p,.more-work-body p),
+.portfolio-robotrace :is(.overview-copy>p,.hoop-preview-facts p){color:var(--body-copy)}
+.portfolio-robotrace .internship-period{margin:8px 0 0;color:var(--muted);font-size:.875rem}
+@media(min-width:801px){
+  .portfolio-robotrace .case-section-nav.is-stuck .case-section-label{display:none}
+  .portfolio-robotrace .case-section-nav.is-stuck ul{padding-left:0}
+  .portfolio-robotrace .case-section-nav.is-stuck li:first-child a{padding-left:0}
+}
+@media(max-width:800px){
+  .portfolio-robotrace .case-section-nav[data-offscreen-left]::before,
+  .portfolio-robotrace .case-section-nav[data-offscreen-right]::after{
+    content:"";position:absolute;inset-block:0 1px;width:18px;pointer-events:none
+  }
+  .portfolio-robotrace .case-section-nav[data-offscreen-left]::before{
+    left:0;background:linear-gradient(to right,var(--bg) 25%,transparent)
+  }
+  .portfolio-robotrace .case-section-nav[data-offscreen-right]::after{
+    right:0;background:linear-gradient(to left,var(--bg) 25%,transparent)
+  }
+  .portfolio-robotrace .case-section-nav.is-near-site-nav .case-section-label{visibility:hidden}
+  .portfolio-robotrace .case-section-content>.case{padding-block:46px}
+  .portfolio-robotrace .case-section-content .project-overview-grid{gap:28px}
+  .portfolio-robotrace .case-section-content h2{line-height:1.18;text-wrap:balance}
+  .portfolio-robotrace .case-section-content .balanced-case-media figcaption{margin-top:11px}
+  .portfolio-robotrace .hoop-planner-copy{margin-top:24px}
+}
