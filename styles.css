@@ -481,6 +481,15 @@ h2{font-size:clamp(32px,4vw,52px);letter-spacing:-.035em;margin:0}
 .inline-more-link{display:inline-block;margin-left:6px;white-space:nowrap}
 
 .unrealtor-actions{margin-top:26px}
+.unrealtor-actions .btn{
+  background:var(--accent);
+  border-color:var(--accent);
+  color:var(--bg);
+  font-weight:600;
+}
+@media(hover:hover) and (pointer:fine){
+  .unrealtor-actions .btn:hover{background:var(--text);border-color:var(--text)}
+}
 
 
 #hoop-placement-tools .hoop-planner-intro{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:48px;align-items:center}
