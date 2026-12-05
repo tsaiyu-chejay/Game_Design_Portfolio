@@ -66,34 +66,42 @@
   </div>
 </section>
 
-<section class="case">
-  <div class="container">
-    <div class="section-head project-section-head">
-      <div><div class="eyebrow">Unity Tools</div><h2>Support faster iteration.</h2></div>
+<section id="camera-tool" class="case">
+  <div class="container balanced-case-section">
+    <div>
+      <div class="eyebrow">Unity Tools</div>
+      <h2>Camera Tool</h2>
     </div>
-    <div class="balanced-feature-grid">
-      <article class="balanced-feature-card">
-        <h3>Camera Tool</h3>
-        <p>I built a Unity camera tool to support camera setup and iteration.</p>
-      <figure class="balanced-case-media">
-        <video controls muted loop playsinline preload="none" data-autoplay poster="assets/robotrace-camera.jpg" aria-label="Flight-to-landing camera comparison">
-          <source src="assets/robotrace-camera.mp4" type="video/mp4">
-          <a href="assets/robotrace-camera.mp4">Download the gameplay recording</a>
-        </video>
-        <figcaption>A side-by-side playtest compares the original and updated camera framing through a flight-to-landing transition.</figcaption>
-      </figure>
-      </article>
-      <article class="balanced-feature-card">
-        <h3>Gameplay Validation</h3>
-        <p>I built an in-game camera validation overlay that tracks camera position, target offsets, and player input during a race. Timestamped events and live graphs let me compare how the camera responds across repeat runs.</p>
-        <figure class="balanced-case-media">
-          <video controls muted loop playsinline preload="none" data-autoplay poster="assets/robotrace-gameplay-validation.jpg" aria-label="Gameplay validation overlay during a RobotRace playtest">
-            <source src="assets/robotrace-gameplay-validation.mp4" type="video/mp4">
-            <a href="assets/robotrace-gameplay-validation.mp4">Download the validation recording</a>
-          </video>
-          <figcaption>The Camera Validation overlay plots camera position, target offsets, and steering input as the racer transitions into flight.</figcaption>
-        </figure>
-      </article>
+    <figure class="balanced-case-media">
+      <video controls muted loop playsinline preload="none" data-autoplay poster="assets/robotrace-camera.jpg" aria-label="Before-and-after camera framing through a flight-to-landing transition">
+        <source src="assets/robotrace-camera.mp4" type="video/mp4">
+        <a href="assets/robotrace-camera.mp4">Download the camera comparison</a>
+      </video>
+      <figcaption>Original framing on the left, updated framing on the right. Follow the route ahead as the racer leaves flight mode and returns to the ground.</figcaption>
+    </figure>
+    <div class="overview-copy">
+      <p>When a racer drops out of flight, the camera has to keep the landing area and the next stretch of track readable through the transition. I built a Unity tool in C# that let designers adjust the camera angle, anchor, and field of view without editing code.</p>
+      <p>I used race footage to review those adjustments from the player’s perspective. The side-by-side comparison shows how much of the route each setup reveals during the transition and where the camera settles once the racer is back on the ground.</p>
+    </div>
+  </div>
+</section>
+
+<section id="gameplay-validation" class="case">
+  <div class="container balanced-case-section">
+    <div>
+      <div class="eyebrow">Unity Tools</div>
+      <h2>Gameplay Validation</h2>
+    </div>
+    <figure class="balanced-case-media">
+      <video controls muted loop playsinline preload="none" data-autoplay poster="assets/robotrace-gameplay-validation.jpg" aria-label="Camera Validation overlay during a RobotRace playtest">
+        <source src="assets/robotrace-gameplay-validation.mp4" type="video/mp4">
+        <a href="assets/robotrace-gameplay-validation.mp4">Download the validation recording</a>
+      </video>
+      <figcaption>The overlay shows camera and target positions alongside steering input as the racer enters flight. The graphs retain the last 12 seconds of the run.</figcaption>
+    </figure>
+    <div class="overview-copy">
+      <p>A recording shows where the camera moves. To see what it was responding to, I built an in-game debug HUD that tracks player inputs, vehicle speed, camera settings, and transitions during the run.</p>
+      <p>The HUD pairs live graphs with timestamped events and writes the session to CSV. That lets me line up a change in camera position or target offset with the input and movement state at that moment, then compare the same stretch of track across repeat runs.</p>
     </div>
   </div>
 </section>
