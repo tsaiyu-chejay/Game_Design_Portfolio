@@ -498,3 +498,32 @@ h2{font-size:clamp(32px,4vw,52px);letter-spacing:-.035em;margin:0}
 @media(max-width:760px){
   #hoop-placement-tools .hoop-planner-intro{grid-template-columns:1fr;gap:28px}
 }
+
+#hoop-placement-tools .hoop-image-link{display:block;cursor:zoom-in}
+#hoop-placement-tools .hoop-image-link:focus-visible,
+#hoop-placement-tools .hoop-preview-close:focus-visible{outline:2px solid var(--text);outline-offset:4px}
+@media(min-width:761px) and (hover:hover) and (pointer:fine){
+  #hoop-placement-tools .hoop-planner-editor img{transition:transform .18s ease}
+  #hoop-placement-tools .hoop-planner-editor a:hover img{
+    position:relative;z-index:1;transform:scale(1.4);box-shadow:0 12px 32px #0009
+  }
+}
+@media(prefers-reduced-motion:reduce){
+  #hoop-placement-tools .hoop-planner-editor img{transition:none}
+}
+html:has(#hoop-placement-tools .hoop-image-preview[open]){overflow:hidden}
+#hoop-placement-tools .hoop-image-preview{
+  position:fixed;inset:0;margin:auto;padding:0;
+  max-width:calc(100vw - 32px);max-height:calc(100dvh - 32px);
+  overflow:visible;border:0;border-radius:8px;background:var(--panel);color:var(--text)
+}
+#hoop-placement-tools .hoop-image-preview::backdrop{background:#000c}
+#hoop-placement-tools .hoop-preview-image{
+  width:auto;height:auto;max-width:calc(100vw - 32px);max-height:calc(100dvh - 32px);
+  object-fit:contain;border-radius:8px
+}
+#hoop-placement-tools .hoop-preview-close{
+  position:absolute;top:8px;right:8px;display:grid;place-items:center;
+  width:40px;height:40px;padding:0;border:1px solid var(--muted);border-radius:50%;
+  background:var(--bg);color:var(--text);font:inherit;font-size:28px;line-height:1;cursor:pointer
+}
