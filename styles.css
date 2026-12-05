@@ -580,3 +580,5 @@ html:has(.image-preview-dialog[open]){overflow:hidden}
   .section-head{flex-direction:column;align-items:flex-start;gap:12px}
   .section-head .section-copy{margin:0}
 }
+
+#camera-tool h2,#gameplay-validation h2,#hoop-placement-tools h2{line-height:1.15;text-wrap:balance}
