@@ -6,28 +6,28 @@
 <meta name="description" content="Whispers from the Deep — combat, systems, and gameplay design case study by Jay Yu-Che Tsai.">
 <title>Whispers from the Deep — Jay Yu-Che Tsai</title>
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="canonical" href="https://jay-tsai-portfolio.vercel.app/whispers.html">
+<link rel="canonical" href="https://jaytsaiportfolio.vercel.app/whispers.html">
 <meta name="robots" content="index,follow">
 <meta name="theme-color" content="#171717">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Jay Yu-Che Tsai — Game Design Portfolio">
 <meta property="og:title" content="Whispers from the Deep — Jay Yu-Che Tsai">
 <meta property="og:description" content="Whispers from the Deep — combat, systems, and gameplay design case study by Jay Yu-Che Tsai.">
-<meta property="og:url" content="https://jay-tsai-portfolio.vercel.app/whispers.html">
-<meta property="og:image" content="https://jay-tsai-portfolio.vercel.app/assets/social-preview.jpg">
+<meta property="og:url" content="https://jaytsaiportfolio.vercel.app/whispers.html">
+<meta property="og:image" content="https://jaytsaiportfolio.vercel.app/assets/social-preview.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Jay Yu-Che Tsai — Game Design Portfolio">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Whispers from the Deep — Jay Yu-Che Tsai">
 <meta name="twitter:description" content="Whispers from the Deep — combat, systems, and gameplay design case study by Jay Yu-Che Tsai.">
-<meta name="twitter:image" content="https://jay-tsai-portfolio.vercel.app/assets/social-preview.jpg">
+<meta name="twitter:image" content="https://jaytsaiportfolio.vercel.app/assets/social-preview.jpg">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
 <nav class="nav"><div class="container nav-inner">
   <a class="brand" href="index.html">← JAY YU-CHE TSAI</a>
-  <div class="nav-links"><a href="index.html#work">Projects</a><a href="index.html#about">About</a><a href="index.html#contact">Contact</a></div>
+  <div class="nav-links"><a href="index.html#work">Projects</a><a href="index.html#about">About</a><a href="index.html#contact">Contact</a><a href="assets/Jay_Yu-Che_Tsai_Resume.pdf" target="_blank" rel="noopener noreferrer">Resume</a></div>
 </div></nav>
 
 <main>
@@ -71,7 +71,7 @@
   <div class="container">
     <div class="section-head project-section-head">
       <div><div class="eyebrow">Core Combat System</div><h2>Compose spells around the combat problem.</h2></div>
-      <p class="section-copy">Spells are built from a short input sequence. The first input establishes the spell form, while the next input modifies its combat effect, letting the player adapt the same system to different enemy situations.</p>
+      <p class="section-copy">A spell combines two inputs. The first sets its form and the second sets its effect. Teleport is a separate movement ability with a single input.</p>
     </div>
 
     <div class="spell-system-grid">
@@ -81,12 +81,11 @@
         <div class="spell-input-list">
           <div><kbd>I</kbd><span><strong>Single Target</strong><small>Focus damage on a priority enemy.</small></span></div>
           <div><kbd>L</kbd><span><strong>AOE</strong><small>Apply pressure across a group.</small></span></div>
-          <div><kbd>K</kbd><span><strong>Teleport</strong><small>Reposition or escape danger.</small></span></div>
         </div>
       </div>
       <div class="spell-plus" aria-hidden="true">+</div>
       <div class="spell-layer">
-        <div class="card-kicker">Layer 02 · Modifier</div>
+        <div class="card-kicker">Layer 02 · Effect</div>
         <h3>Choose the effect.</h3>
         <div class="spell-input-list">
           <div><kbd>I</kbd><span><strong>Paralyze</strong><small>Interrupt and control enemy actions.</small></span></div>
@@ -95,10 +94,14 @@
       </div>
     </div>
 
-    <div class="spell-examples">
+    <div class="spell-standalone">
+      <div class="card-kicker">Standalone Movement Ability</div>
+      <div class="spell-input-list"><div><kbd>K</kbd><span><strong>Teleport</strong><small>Reposition or escape danger without a second input.</small></span></div></div>
+    </div>
+
+    <div class="spell-examples spell-combinations">
       <article><span>I → J</span><h3>Soul Flame</h3><p>Single-target poison for sustained pressure on a priority enemy.</p></article>
       <article><span>L → I</span><h3>Dark Flame Pillar</h3><p>AOE paralysis for controlling groups and creating space.</p></article>
-      <article><span>K</span><h3>Teleport</h3><p>A movement option for repositioning and escaping pressure.</p></article>
     </div>
   </div>
 </section>
@@ -189,7 +192,7 @@
     <div class="takeaway-grid whispers-takeaways">
       <article><span>01</span><h3>Simplify Execution, Preserve Decisions</h3><p>Removing input friction made combat easier to execute without reducing the depth of the spell system.</p></article>
       <article><span>02</span><h3>Give Every Tool a Combat Role</h3><p>Spell variety became meaningful when different enemy pressures created clear reasons to choose single-target, AOE, poison, paralyze, or teleport.</p></article>
-      <article><span>03</span><h3>Use Playtests to Find the Real Problem</h3><p>Playtesting showed that the original difficulty came from the controls rather than the combat itself, which led to the input redesign.</p></article>
+      <article><span>03</span><h3>Introduce Complexity Progressively</h3><p>Introducing spell forms and status effects gradually gives players time to establish a combat rhythm before they are asked to make more complex decisions.</p></article>
     </div>
   </div>
 </section>

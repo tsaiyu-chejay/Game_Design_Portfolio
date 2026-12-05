@@ -8,20 +8,27 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="canonical" href="https://jaytsaiportfolio.vercel.app/robotrace.html">
 <meta name="theme-color" content="#171717">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Jay Yu-Che Tsai — Game Design Portfolio">
+<meta property="og:title" content="RobotRace — Jay Yu-Che Tsai">
+<meta property="og:description" content="Gameplay tuning, encounter implementation, and Unity tools for RobotRace.">
+<meta property="og:url" content="https://jaytsaiportfolio.vercel.app/robotrace.html">
+<meta property="og:image" content="https://jaytsaiportfolio.vercel.app/assets/social-preview.jpg">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
 <nav class="nav"><div class="container nav-inner">
   <a class="brand" href="index.html">← JAY YU-CHE TSAI</a>
-  <div class="nav-links"><a href="index.html#work">Projects</a><a href="index.html#about">About</a><a href="index.html#contact">Contact</a></div>
+  <div class="nav-links"><a href="index.html#work">Projects</a><a href="index.html#about">About</a><a href="index.html#contact">Contact</a><a href="assets/Jay_Yu-Che_Tsai_Resume.pdf" target="_blank" rel="noopener noreferrer">Resume</a></div>
 </div></nav>
 
-<main>
+<main class="robotrace-case">
 <header class="project-hero-redesign">
   <div class="container">
     <div class="eyebrow">Gameplay Development Internship · Unity</div>
     <h1>RobotRace</h1>
-    <p class="lead">Tuning aerial boost timing and making trackside encounters readable from the racer’s point of view.</p>
+    <p class="lead">Gameplay tuning, encounter implementation, and designer-facing tools for an existing Unity racing game.</p>
     <div class="project-role-line">Gameplay Implementation · Encounter Iteration · Designer Tools</div>
   </div>
 </header>
@@ -33,15 +40,16 @@
       <h2>Give each hoop a chance to matter.</h2>
     </div>
     <div class="overview-copy">
-      <p>I took over the tuning pass for aerial boost hoops. The target was for a boost to wear off just before the racer reached the next hoop, so hitting that hoop would give a distinct burst of speed.</p>
-      <p>I looked at boost duration alongside the travel time between consecutive hoops. This framed the tuning decision around two variables: how long the boost lasts and how far apart the hoops sit on the flight path.</p>
+      <p>I took over the aerial boost-hoop tuning pass. The goal was to let each boost expire before the next crossing, so each hoop could deliver a distinct burst of speed.</p>
+      <p>I compared flight time between hoops with boost duration to decide where to adjust spacing. In Play Mode, I checked crossings with a validation overlay that reported the gap after the previous boost expired.</p>
       <figure class="balanced-case-media">
         <video controls muted loop playsinline preload="none" data-autoplay poster="assets/robotrace-hollywood.jpg" aria-label="Hollywood shortcut boost-hoop playtest">
           <source src="assets/robotrace-hollywood.mp4" type="video/mp4">
           <a href="assets/robotrace-hollywood.mp4">Download the gameplay recording</a>
         </video>
-        <figcaption>The Hollywood shortcut playtest shows consecutive hoop crossings. The validation overlay records crossings 0.80 s and 1.10 s after the previous boost expired.</figcaption>
+        <figcaption>Consecutive aerial hoop crossings on the Hollywood shortcut.</figcaption>
       </figure>
+      <div class="balanced-goal-band robotrace-playtest"><span>Hollywood · Play Mode</span><strong>Crossings recorded 0.80 s and 1.10 s after the previous boost expired.</strong></div>
     </div>
   </div>
 </section>
@@ -53,7 +61,7 @@
       <h2>Make the attack visible on approach.</h2>
     </div>
     <div class="overview-copy">
-      <p>I repositioned two Watchmen using racer point-of-view shots, and staged Watchman 2 to rise from lava. In the Unity test scene, I hooked up animations for the rise, the hand raise before a missile launch, and the defeat reaction.</p>
+      <p>At race speed, players have a brief window to spot a Watchman and read its attack. I used racer point-of-view shots to reposition two Watchmen and staged Watchman 2 to rise from lava. In the Unity test scene, I connected animations for the rise, the hand raise before the missile launch, and the defeat reaction.</p>
       <p>Race footage exposed two timing problems. A road crest hid part of the lava rise, and a weapon pickup landed so late that the racer was already past the Watchman by the time they collected it. Those observations guided the next pass on sightlines and pickup placement.</p>
       <figure class="balanced-case-media">
         <video controls muted loop playsinline preload="none" data-autoplay poster="assets/robotrace-watchman-2.jpg?v=lap-one-0020" aria-label="Watchman firing on the racer on lap one">
@@ -125,8 +133,17 @@
     </div>
     <figure class="balanced-case-media hoop-planner-scene">
       <a class="image-preview-link" href="assets/robotrace-hoop-route.webp"><img src="assets/robotrace-hoop-route.webp" width="1288" height="912" alt="Chinatown flight route in Unity with two previewed hoops marked along the guide" loading="lazy" decoding="async"></a>
-      <figcaption>The Chinatown preview estimates 4.75 seconds between hoops, leaving 0.75 seconds after the boost expires. Open either image for a closer look.</figcaption>
+      <figcaption>Chinatown Scene View showing the flight guide and the two hoops in the planner preview.</figcaption>
     </figure>
+    <aside class="hoop-preview-facts" aria-label="Chinatown planner preview">
+      <div class="eyebrow">Chinatown · Planner Preview</div>
+      <dl>
+        <div><dt>Boost Duration</dt><dd>4.00 s</dd></div>
+        <div><dt>Estimated Travel Time</dt><dd>4.75 s</dd></div>
+        <div><dt>Estimated Unboosted Gap</dt><dd>0.75 s</dd></div>
+      </dl>
+      <p>The planner estimates hoop spacing along the route. Actual hoop crossings were checked against boost expiry in Play Mode.</p>
+    </aside>
   </div>
 </section>
 

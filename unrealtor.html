@@ -6,28 +6,28 @@
 <meta name="description" content="The Unrealtor — puzzle and level design case study by Jay Yu-Che Tsai.">
 <title>The Unrealtor — Jay Yu-Che Tsai</title>
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="canonical" href="https://jay-tsai-portfolio.vercel.app/unrealtor.html">
+<link rel="canonical" href="https://jaytsaiportfolio.vercel.app/unrealtor.html">
 <meta name="robots" content="index,follow">
 <meta name="theme-color" content="#171717">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Jay Yu-Che Tsai — Game Design Portfolio">
 <meta property="og:title" content="The Unrealtor — Jay Yu-Che Tsai">
 <meta property="og:description" content="The Unrealtor — puzzle and level design case study by Jay Yu-Che Tsai.">
-<meta property="og:url" content="https://jay-tsai-portfolio.vercel.app/unrealtor.html">
-<meta property="og:image" content="https://jay-tsai-portfolio.vercel.app/assets/social-preview.jpg">
+<meta property="og:url" content="https://jaytsaiportfolio.vercel.app/unrealtor.html">
+<meta property="og:image" content="https://jaytsaiportfolio.vercel.app/assets/social-preview.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Jay Yu-Che Tsai — Game Design Portfolio">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="The Unrealtor — Jay Yu-Che Tsai">
 <meta name="twitter:description" content="The Unrealtor — puzzle and level design case study by Jay Yu-Che Tsai.">
-<meta name="twitter:image" content="https://jay-tsai-portfolio.vercel.app/assets/social-preview.jpg">
+<meta name="twitter:image" content="https://jaytsaiportfolio.vercel.app/assets/social-preview.jpg">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
 <nav class="nav"><div class="container nav-inner">
   <a class="brand" href="index.html">← JAY YU-CHE TSAI</a>
-  <div class="nav-links"><a href="index.html#work">Projects</a><a href="index.html#about">About</a><a href="index.html#contact">Contact</a></div>
+  <div class="nav-links"><a href="index.html#work">Projects</a><a href="index.html#about">About</a><a href="index.html#contact">Contact</a><a href="assets/Jay_Yu-Che_Tsai_Resume.pdf" target="_blank" rel="noopener noreferrer">Resume</a></div>
 </div></nav>
 
 <header class="project-hero project-hero-redesign">
@@ -56,12 +56,12 @@
     </div>
     <div class="overview-copy">
       <p>The Unrealtor is a local cooperative puzzle game built by a team of roughly 30. Two players share the same strange house but view the world through separate split-screen perspectives, creating puzzles around what each player sees and how they communicate.</p>
-      <p>My work focused on <strong>puzzle design</strong> and <strong>level design</strong>: developing perspective-based puzzle ideas, refining progression and pacing, and shaping spaces so the environment supported both discovery and readability.</p>
+      <p>My work focused on designing perspective-based puzzles, refining level progression, and implementing the screen-space alignment system that supports the game's core cooperative mechanic. I also redesigned environments to improve puzzle readability and reduce unnecessary backtracking.</p>
       <div class="project-facts">
         <div><span>Engine</span><strong>Unity</strong></div>
         <div><span>Team</span><strong>~30</strong></div>
         <div><span>Format</span><strong>Local Co-op</strong></div>
-        <div><span>Role</span><strong>Puzzle / Level Design</strong></div>
+        <div><span>Role</span><strong>Puzzle / Level / Systems Design</strong></div>
       </div>
     </div>
   </div>
@@ -119,7 +119,15 @@
         <div class="card-kicker">Alignment System</div>
         <h3>Matching projections in screen space.</h3>
         <p>I implemented a quad-based alignment check for each puzzle half. Transform matrices convert the quad vertices into screen-space positions, then the system compares the two projected shapes using configurable thresholds.</p>
-        <ul><li>Compare corresponding projected vertices</li><li>Check that both shapes are close enough to the screen center</li><li>Check that their projected size and position are close enough</li><li>Require both players to satisfy the conditions simultaneously</li></ul>
+        <figure class="alignment-diagram">
+          <div class="alignment-panels">
+            <div><strong>Player A camera</strong><svg viewBox="0 0 108 100" aria-hidden="true"><rect x="2" y="2" width="104" height="96" rx="5"></rect><polygon class="quad-a" points="24,28 76,23 82,70 30,76"></polygon></svg></div>
+            <div><strong>Player B camera</strong><svg viewBox="0 0 108 100" aria-hidden="true"><rect x="2" y="2" width="104" height="96" rx="5"></rect><polygon class="quad-b" points="30,25 80,30 77,76 25,70"></polygon></svg></div>
+            <div class="alignment-match"><strong>Compare in screen space</strong><svg viewBox="0 0 108 100" role="img" aria-label="Overlaid quads with lines joining corresponding projected corners"><rect x="2" y="2" width="104" height="96" rx="5"></rect><polygon class="quad-a" points="24,28 76,23 82,70 30,76"></polygon><polygon class="quad-b" points="30,25 80,30 77,76 25,70"></polygon><line x1="24" y1="28" x2="30" y2="25"></line><circle cx="24" cy="28" r="2"></circle><circle cx="30" cy="25" r="2"></circle><line x1="76" y1="23" x2="80" y2="30"></line><circle cx="76" cy="23" r="2"></circle><circle cx="80" cy="30" r="2"></circle><line x1="82" y1="70" x2="77" y2="76"></line><circle cx="82" cy="70" r="2"></circle><circle cx="77" cy="76" r="2"></circle><line x1="30" y1="76" x2="25" y2="70"></line><circle cx="30" cy="76" r="2"></circle><circle cx="25" cy="70" r="2"></circle></svg></div>
+          </div>
+          <figcaption>Each puzzle half has a quad projected through its player's camera. The check compares corresponding corners and accepts the match when the configured tolerances and both players' conditions are met.</figcaption>
+        </figure>
+        <p>Both projected shapes must be close enough in position and size, and near the center of their respective screens.</p>
       </div>
     </div>
   </div>
