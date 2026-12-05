@@ -226,6 +226,7 @@ function initializeCaseNavigation(caseNavigation) {
   const marker = caseContent.querySelector('.case-section-marker');
   const siteNavigation = document.querySelector('.nav');
   const row = caseNavigation.querySelector('ul');
+  const readingOffset = parseFloat(getComputedStyle(caseNavigation).getPropertyValue('--case-reading-offset')) || 14;
   const destinations = [...row.querySelectorAll('a')].map(link => ({
     link,
     section: document.getElementById(link.hash.slice(1))
@@ -266,7 +267,7 @@ function initializeCaseNavigation(caseNavigation) {
   function updateCaseNavigation() {
     scheduled = false;
     const siteBottom = siteNavigation.getBoundingClientRect().bottom;
-    const readingLine = siteBottom + caseNavigation.offsetHeight + 14;
+    const readingLine = siteBottom + caseNavigation.offsetHeight + readingOffset;
     const markerTop = marker.getBoundingClientRect().top;
     const started = markerTop <= siteBottom + 1;
     const caseBottom = caseContent.getBoundingClientRect().bottom;
@@ -319,4 +320,4 @@ function initializeCaseNavigation(caseNavigation) {
   scheduleCaseNavigation();
 }
 
-document.querySelectorAll('.portfolio-robotrace .case-section-nav').forEach(initializeCaseNavigation);
+document.querySelectorAll('.portfolio-pilot .case-section-nav').forEach(initializeCaseNavigation);

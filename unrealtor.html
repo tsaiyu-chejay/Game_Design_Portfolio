@@ -24,10 +24,10 @@
 <meta name="twitter:image" content="https://jaytsaiportfolio.vercel.app/assets/social-preview.jpg">
 <link rel="stylesheet" href="styles.css">
 </head>
-<body>
+<body class="portfolio-pilot portfolio-case">
 <nav class="nav"><div class="container nav-inner">
   <a class="brand" href="index.html">← JAY YU-CHE TSAI</a>
-  <div class="nav-links"><a href="index.html#work">Projects</a><a href="index.html#about">About</a><a href="index.html#contact">Contact</a><a href="assets/Jay_Yu-Che_Tsai_Resume.pdf" target="_blank" rel="noopener noreferrer">Resume</a></div>
+  <div class="nav-links"><a href="index.html#work">Projects</a><a href="index.html#about" class="nav-desktop-only">About</a><a href="index.html#contact" class="nav-desktop-only">Contact</a><a href="assets/Jay_Yu-Che_Tsai_Resume.pdf" target="_blank" rel="noopener noreferrer">Resume</a></div>
 </div></nav>
 
 <header class="project-hero project-hero-redesign">
@@ -36,11 +36,12 @@
     <h1>The Unrealtor</h1>
     <p class="lead">A local split-screen puzzle game where two players explore an impossible house and solve visual puzzles by combining objects, perspectives, and communication.</p>
     <div class="project-role-line">Puzzle Design · Level Design · Systems Design</div>
+    <p class="development-period">June 2025 – May 2026</p>
     <div class="actions unrealtor-actions">
       <a class="btn" href="https://store.steampowered.com/app/4420050/The_Unrealtor/" target="_blank" rel="noopener noreferrer">View on Steam ↗</a>
     </div>
     <div class="project-hero-video">
-      <video autoplay muted loop playsinline preload="metadata" poster="assets/unrealtor_home_generated.jpg">
+      <video controls muted loop playsinline preload="none" data-autoplay poster="assets/unrealtor_home_generated.jpg">
         <source src="assets/home_unrealtor.mp4" type="video/mp4">
       </video>
     </div>
@@ -82,7 +83,26 @@
   </div>
 </section>
 
-<section class="case">
+<div class="case-section-content">
+<div class="case-section-marker" aria-hidden="true"></div>
+<nav class="case-section-nav" aria-label="On this page">
+  <div class="container">
+    <p class="case-section-label" aria-hidden="true">On this page</p>
+    <div class="case-section-row">
+      <ul>
+        <li><a href="#core-mechanic">Core Mechanic</a></li>
+        <li><a href="#puzzle-design">Puzzle Design</a></li>
+        <li><a href="#level-design">Level Design</a></li>
+        <li><a href="#childrens-bedroom">Children’s Bedroom</a></li>
+        <li><a href="#takeaways">Takeaways</a></li>
+      </ul>
+      <span class="case-section-edge case-section-edge-left" aria-hidden="true"></span>
+      <span class="case-section-edge case-section-edge-right" aria-hidden="true"></span>
+    </div>
+  </div>
+</nav>
+
+<section id="core-mechanic" class="case">
   <div class="container case-grid puzzle-system-grid">
     <div>
       <div class="eyebrow">Core Puzzle System</div>
@@ -94,17 +114,17 @@
         <div><span>Stage 3</span><strong>Abstract</strong><small>Perspective and interpretation become part of identifying the match.</small></div>
       </div>
     </div>
-    <div class="project-visual"><a class="image-preview-link" href="assets/unrealtor_core_system.webp"><img src="assets/unrealtor_core_system.webp" alt="The Unrealtor puzzle system showing two partial objects combining into a completed object and the progression from literal to abstract puzzles" loading="lazy" decoding="async"></a></div>
+    <div class="project-visual"><a class="image-preview-link" href="assets/unrealtor_core_system.webp" data-preview-title="Perspective-matching mechanic"><img src="assets/unrealtor_core_system.webp" alt="The Unrealtor puzzle system showing two partial objects combining into a completed object and the progression from literal to abstract puzzles" loading="lazy" decoding="async" width="1282" height="521"><span class="preview-expand-icon" aria-hidden="true">⤢</span></a></div>
   </div>
 </section>
 
-<section class="case">
+<section id="puzzle-design" class="case">
   <div class="container">
     <div class="section-head project-section-head">
       <div><div class="eyebrow">Puzzle Case Study</div><h2>Perspective Puzzle — Extinguisher</h2></div>
       <p class="section-copy">A puzzle built to teach that an object may only become meaningful from the correct viewing angle.</p>
     </div>
-    <div class="extinguisher-visual"><a class="image-preview-link" href="assets/unrealtor_extinguisher_progression.webp"><img src="assets/unrealtor_extinguisher_progression.webp" alt="Extinguisher puzzle progression from scattered fragments to two aligned halves and a completed extinguisher" loading="lazy" decoding="async"></a></div>
+    <div class="extinguisher-visual"><a class="image-preview-link" href="assets/unrealtor_extinguisher_progression.webp" data-preview-title="Extinguisher puzzle progression"><img src="assets/unrealtor_extinguisher_progression.webp" alt="Extinguisher puzzle progression from scattered fragments to two aligned halves and a completed extinguisher" loading="lazy" decoding="async" width="1380" height="363"><span class="preview-expand-icon" aria-hidden="true">⤢</span></a></div>
     <div class="case-study-layout extinguisher-copy-layout">
       <div class="case-study-copy">
         <p>A fire blocks progression, but the extinguisher is not presented as a complete object. Each half is made from scattered pieces that initially read as visual noise.</p>
@@ -133,7 +153,7 @@
   </div>
 </section>
 
-<section class="case">
+<section id="level-design" class="case">
   <div class="container">
     <div class="section-head project-section-head">
       <div><div class="eyebrow">Level Design</div><h2>Keeping both players active.</h2></div>
@@ -145,16 +165,16 @@
         <div class="flow-arrow">↓</div>
         <div class="flow-block solution"><span>Redesigned Flow</span><h3>Side rooms unlock the finale; the hub hosts it.</h3><p>I moved the final interaction into the living room. The bedroom and bathroom still gate progression, but both players now converge on the final puzzle together instead of creating idle time.</p></div>
       </div>
-      <div class="project-visual flow-visual"><a class="image-preview-link" href="assets/unrealtor_flow_slide.webp"><img src="assets/unrealtor_flow_slide.webp" alt="Diagram comparing the original endgame flow and redesigned endgame flow in The Unrealtor" loading="lazy" decoding="async"></a></div>
+      <div class="project-visual flow-visual"><a class="image-preview-link" href="assets/unrealtor_flow_slide.webp" data-preview-title="Endgame level flow comparison"><img src="assets/unrealtor_flow_slide.webp" alt="Diagram comparing the original endgame flow and redesigned endgame flow in The Unrealtor" loading="lazy" decoding="async" width="915" height="386"><span class="preview-expand-icon" aria-hidden="true">⤢</span></a></div>
     </div>
     <div class="result-strip"><span>Result</span><strong>Less downtime, less unnecessary backtracking, and a more synchronized co-op finale.</strong></div>
   </div>
 </section>
 
-<section class="case bedroom-case">
+<section id="childrens-bedroom" class="case bedroom-case">
   <div class="container bedroom-grid">
     <figure class="bedroom-media">
-      <a class="image-preview-link" href="assets/unrealtor_childrens_bedroom.webp"><img src="assets/unrealtor_childrens_bedroom.webp" alt="Final design of the Children's Bedroom in The Unrealtor" loading="lazy" decoding="async"></a>
+      <a class="image-preview-link" href="assets/unrealtor_childrens_bedroom.webp" data-preview-title="Children’s Bedroom redesign"><img src="assets/unrealtor_childrens_bedroom.webp" alt="Final design of the Children's Bedroom in The Unrealtor" loading="lazy" decoding="async" width="1270" height="1423"><span class="preview-expand-icon" aria-hidden="true">⤢</span></a>
       <figcaption>Final Children’s Bedroom redesign</figcaption>
     </figure>
     <div class="bedroom-copy">
@@ -171,7 +191,7 @@
   </div>
 </section>
 
-<section class="case">
+<section id="takeaways" class="case">
   <div class="container">
     <div class="section-head project-section-head takeaway-head">
       <div><div class="eyebrow">Design Takeaways</div><h2>What I learned from designing around a new co-op mechanic.</h2></div>
@@ -184,6 +204,8 @@
     </div>
   </div>
 </section>
+
+</div>
 
 <section class="project-next"><div class="container project-next-inner">
   <div><div class="eyebrow">Next Project</div><h2>Whispers from the Deep</h2></div>

@@ -24,10 +24,10 @@
 <meta name="twitter:image" content="https://jaytsaiportfolio.vercel.app/assets/social-preview.jpg">
 <link rel="stylesheet" href="styles.css">
 </head>
-<body>
+<body class="portfolio-pilot portfolio-case">
 <nav class="nav"><div class="container nav-inner">
   <a class="brand" href="index.html">← JAY YU-CHE TSAI</a>
-  <div class="nav-links"><a href="index.html#work">Projects</a><a href="index.html#about">About</a><a href="index.html#contact">Contact</a><a href="assets/Jay_Yu-Che_Tsai_Resume.pdf" target="_blank" rel="noopener noreferrer">Resume</a></div>
+  <div class="nav-links"><a href="index.html#work">Projects</a><a href="index.html#about" class="nav-desktop-only">About</a><a href="index.html#contact" class="nav-desktop-only">Contact</a><a href="assets/Jay_Yu-Che_Tsai_Resume.pdf" target="_blank" rel="noopener noreferrer">Resume</a></div>
 </div></nav>
 
 <main>
@@ -37,8 +37,9 @@
     <h1>Typomancers</h1>
     <p class="lead">A cooperative combat system where typing performance powers abilities and distinct class roles shape how the team survives together.</p>
     <div class="project-role-line">Class Design · Combat Systems · Gameplay Programming</div>
+    <p class="development-period">September 2025 – December 2025</p>
     <div class="project-hero-video typo-hero-video">
-      <video autoplay muted loop playsinline preload="metadata" poster="assets/typomancers_gameplay.jpg">
+      <video controls muted loop playsinline preload="none" data-autoplay poster="assets/typomancers_gameplay.jpg">
         <source src="assets/typomancers_hero.mp4" type="video/mp4">
       </video>
     </div>
@@ -64,7 +65,25 @@
   </div>
 </section>
 
-<section class="case">
+<div class="case-section-content">
+<div class="case-section-marker" aria-hidden="true"></div>
+<nav class="case-section-nav" aria-label="On this page">
+  <div class="container">
+    <p class="case-section-label" aria-hidden="true">On this page</p>
+    <div class="case-section-row">
+      <ul>
+        <li><a href="#typing-combat">Typing Combat</a></li>
+        <li><a href="#class-design">Class Design</a></li>
+        <li><a href="#co-op-synergy">Co-op Synergy</a></li>
+        <li><a href="#takeaways">Takeaways</a></li>
+      </ul>
+      <span class="case-section-edge case-section-edge-left" aria-hidden="true"></span>
+      <span class="case-section-edge case-section-edge-right" aria-hidden="true"></span>
+    </div>
+  </div>
+</nav>
+
+<section id="typing-combat" class="case">
   <div class="container balanced-case-section">
     <div class="balanced-case-top">
       <div class="balanced-case-copy">
@@ -73,7 +92,7 @@
         <p>Players select an ability, type a target word to choose an ally or enemy, then complete a generated typing prompt to resolve the ability. They can also type to destroy incoming word projectiles.</p>
       </div>
       <figure class="balanced-case-media">
-        <a class="image-preview-link" href="assets/typomancers_combat.webp"><img src="assets/typomancers_combat.webp" alt="Typomancers combat showing players typing prompts while fighting enemies" loading="lazy" decoding="async"></a>
+        <a class="image-preview-link" href="assets/typomancers_combat.webp" data-preview-title="Typing combat interface"><img src="assets/typomancers_combat.webp" alt="Typomancers combat showing players typing prompts while fighting enemies" loading="lazy" decoding="async" width="1280" height="720"><span class="preview-expand-icon" aria-hidden="true">⤢</span></a>
         <figcaption>Typing is not a separate minigame — it is the input layer for targeting, abilities, defense, and damage.</figcaption>
       </figure>
     </div>
@@ -102,7 +121,7 @@
   </div>
 </section>
 
-<section class="case typo-class-case">
+<section id="class-design" class="case typo-class-case">
   <div class="container">
     <div class="section-head project-section-head">
       <div><div class="eyebrow">Class Design</div><h2>Four classes built around distinct strengths and team synergy.</h2></div>
@@ -119,7 +138,7 @@
   </div>
 </section>
 
-<section class="case typo-synergy-case">
+<section id="co-op-synergy" class="case typo-synergy-case">
   <div class="container balanced-case-section">
     <div class="balanced-case-top">
       <div class="balanced-case-copy">
@@ -128,7 +147,7 @@
         <p>I designed the team dynamic so cooperation comes from ability interaction rather than just assigning labels. The interesting moments happen when one player sets up an opening and another converts it into damage, sustain, or safety.</p>
       </div>
       <figure class="balanced-case-media">
-        <a class="image-preview-link" href="assets/typomancers_classes.webp"><img src="assets/typomancers_classes.webp" alt="Typomancers class design overview" loading="lazy" decoding="async"></a>
+        <a class="image-preview-link" href="assets/typomancers_classes.webp" data-preview-title="Typomancers class overview"><img src="assets/typomancers_classes.webp" alt="Typomancers class design overview" loading="lazy" decoding="async" width="2048" height="1151"><span class="preview-expand-icon" aria-hidden="true">⤢</span></a>
         <figcaption>Each class is readable on its own, but the system becomes stronger when roles cover one another's weaknesses.</figcaption>
       </figure>
     </div>
@@ -157,7 +176,7 @@
   </div>
 </section>
 
-<section class="case">
+<section id="takeaways" class="case">
   <div class="container">
     <div class="section-head project-section-head takeaway-head">
       <div><div class="eyebrow">Design Takeaways</div><h2>Typing becomes more interesting when it shapes team decisions.</h2></div>
@@ -170,6 +189,8 @@
     </div>
   </div>
 </section>
+
+</div>
 
 <section class="project-next"><div class="container project-next-inner">
   <div><div class="eyebrow">Back to</div><h2>Selected Projects</h2></div>

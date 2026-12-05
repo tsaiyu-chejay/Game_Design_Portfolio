@@ -24,10 +24,10 @@
 <meta name="twitter:image" content="https://jaytsaiportfolio.vercel.app/assets/social-preview.jpg">
 <link rel="stylesheet" href="styles.css">
 </head>
-<body>
+<body class="portfolio-pilot portfolio-case">
 <nav class="nav"><div class="container nav-inner">
   <a class="brand" href="index.html">← JAY YU-CHE TSAI</a>
-  <div class="nav-links"><a href="index.html#work">Projects</a><a href="index.html#about">About</a><a href="index.html#contact">Contact</a><a href="assets/Jay_Yu-Che_Tsai_Resume.pdf" target="_blank" rel="noopener noreferrer">Resume</a></div>
+  <div class="nav-links"><a href="index.html#work">Projects</a><a href="index.html#about" class="nav-desktop-only">About</a><a href="index.html#contact" class="nav-desktop-only">Contact</a><a href="assets/Jay_Yu-Che_Tsai_Resume.pdf" target="_blank" rel="noopener noreferrer">Resume</a></div>
 </div></nav>
 
 <main>
@@ -37,11 +37,12 @@
     <h1>Whispers from the Deep</h1>
     <p class="lead">A single-player action game built around composing spells in real time and choosing the right combination for each combat situation.</p>
     <div class="project-role-line">Core Mechanic Design · Combat Design · Gameplay Engineering · UX / Playtest</div>
+    <p class="development-period">January 2025 – May 2025</p>
     <div class="actions whispers-actions">
       <a class="btn" href="https://www.youtube.com/watch?v=Wp5O9gE8J4A" target="_blank" rel="noreferrer">Watch trailer ↗</a>
     </div>
     <div class="project-hero-video whispers-hero-video">
-      <video autoplay muted loop playsinline preload="metadata" poster="assets/whispers_combat.jpg">
+      <video controls muted loop playsinline preload="none" data-autoplay poster="assets/whispers_combat.jpg">
         <source src="assets/whispers_hero.mp4" type="video/mp4">
       </video>
     </div>
@@ -67,7 +68,26 @@
   </div>
 </section>
 
-<section class="case">
+<div class="case-section-content">
+<div class="case-section-marker" aria-hidden="true"></div>
+<nav class="case-section-nav" aria-label="On this page">
+  <div class="container">
+    <p class="case-section-label" aria-hidden="true">On this page</p>
+    <div class="case-section-row">
+      <ul>
+        <li><a href="#spellcasting">Spellcasting</a></li>
+        <li><a href="#combat-design">Combat Design</a></li>
+        <li><a href="#playtest-iteration">Playtest Iteration</a></li>
+        <li><a href="#encounters">Encounters</a></li>
+        <li><a href="#takeaways">Takeaways</a></li>
+      </ul>
+      <span class="case-section-edge case-section-edge-left" aria-hidden="true"></span>
+      <span class="case-section-edge case-section-edge-right" aria-hidden="true"></span>
+    </div>
+  </div>
+</nav>
+
+<section id="spellcasting" class="case">
   <div class="container">
     <div class="section-head project-section-head">
       <div><div class="eyebrow">Core Combat System</div><h2>Compose spells around the combat problem.</h2></div>
@@ -106,7 +126,7 @@
   </div>
 </section>
 
-<section class="case whispers-combat-case">
+<section id="combat-design" class="case whispers-combat-case">
   <div class="container combat-case-grid">
     <div class="combat-copy">
       <div class="eyebrow">Combat Design</div>
@@ -122,13 +142,13 @@
       <p class="combat-design-goal"><strong>The goal was not to create one “best” spell, but to make the right choice depend on the current combat situation.</strong></p>
     </div>
     <figure class="combat-media">
-      <a class="image-preview-link" href="assets/whispers_combat.jpg"><img src="assets/whispers_combat.jpg" alt="Whispers from the Deep combat showing the player fighting a group of enemies with spell effects" loading="lazy" decoding="async"></a>
+      <a class="image-preview-link" href="assets/whispers_combat.jpg" data-preview-title="Whispers combat"><img src="assets/whispers_combat.jpg" alt="Whispers from the Deep combat showing the player fighting a group of enemies with spell effects" loading="lazy" decoding="async" width="2560" height="1440"><span class="preview-expand-icon" aria-hidden="true">⤢</span></a>
       <figcaption>Different enemy groupings encourage the player to switch between focused damage, crowd control, and repositioning.</figcaption>
     </figure>
   </div>
 </section>
 
-<section class="case">
+<section id="playtest-iteration" class="case">
   <div class="container">
     <div class="section-head project-section-head">
       <div><div class="eyebrow">Playtest-Driven Iteration</div><h2>Simplify execution, preserve the combat decisions.</h2></div>
@@ -138,7 +158,7 @@
     <div class="iteration-compare">
       <article class="iteration-card">
         <div class="iteration-label">Before · Prototype</div>
-        <a class="image-preview-link" href="assets/whispers_input_before.jpg"><img src="assets/whispers_input_before.jpg" alt="Early Whispers prototype showing the original hold-to-chant and numbered charge attack input system" loading="lazy" decoding="async"></a>
+        <a class="image-preview-link" href="assets/whispers_input_before.jpg" data-preview-title="Original control scheme"><img src="assets/whispers_input_before.jpg" alt="Early Whispers prototype showing the original hold-to-chant and numbered charge attack input system" loading="lazy" decoding="async" width="2560" height="1440"><span class="preview-expand-icon" aria-hidden="true">⤢</span></a>
         <h3>Too much simultaneous input.</h3>
         <ul>
           <li>Movement and spell inputs competed for the <strong>left hand</strong>.</li>
@@ -149,7 +169,7 @@
       </article>
       <article class="iteration-card">
         <div class="iteration-label">After · Final Build</div>
-        <a class="image-preview-link" href="assets/whispers_input_after.webp"><img src="assets/whispers_input_after.webp" alt="Whispers final build showing the revised combat system in play" loading="lazy" decoding="async"></a>
+        <a class="image-preview-link" href="assets/whispers_input_after.webp" data-preview-title="Revised control scheme"><img src="assets/whispers_input_after.webp" alt="Whispers final build showing the revised combat system in play" loading="lazy" decoding="async" width="1672" height="941"><span class="preview-expand-icon" aria-hidden="true">⤢</span></a>
         <h3>The controls support the decision-making.</h3>
         <ul>
           <li>Spell inputs moved to <strong>I / J / K / L</strong>, distributing input across both hands.</li>
@@ -163,7 +183,7 @@
   </div>
 </section>
 
-<section class="case encounter-case">
+<section id="encounters" class="case encounter-case">
   <div class="container encounter-grid">
     <div class="encounter-copy">
       <div class="eyebrow">Encounter Design</div>
@@ -177,13 +197,13 @@
       </div>
     </div>
     <figure class="encounter-media">
-      <a class="image-preview-link" href="assets/whispers_encounter_sketch.jpg"><img src="assets/whispers_encounter_sketch.jpg" alt="Hand-drawn Whispers encounter design sketch showing normal enemies, an elite enemy, and the point where AOE is learned" loading="lazy" decoding="async"></a>
+      <a class="image-preview-link" href="assets/whispers_encounter_sketch.jpg" data-preview-title="Encounter design sketch"><img src="assets/whispers_encounter_sketch.jpg" alt="Hand-drawn Whispers encounter design sketch showing normal enemies, an elite enemy, and the point where AOE is learned" loading="lazy" decoding="async" width="1713" height="955"><span class="preview-expand-icon" aria-hidden="true">⤢</span></a>
       <figcaption>Encounter plan: normal enemies establish the baseline, then denser groups and an elite increase combat pressure.</figcaption>
     </figure>
   </div>
 </section>
 
-<section class="case">
+<section id="takeaways" class="case">
   <div class="container">
     <div class="section-head project-section-head takeaway-head">
       <div><div class="eyebrow">Design Takeaways</div><h2>Good combat depth comes from decisions, not input friction.</h2></div>
@@ -196,6 +216,8 @@
     </div>
   </div>
 </section>
+
+</div>
 
 <section class="project-next"><div class="container project-next-inner">
   <div><div class="eyebrow">Next Project</div><h2>Typomancers</h2></div>
