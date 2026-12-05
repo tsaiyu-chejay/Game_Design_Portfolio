@@ -17,10 +17,10 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="styles.css">
 </head>
-<body>
+<body class="portfolio-pilot portfolio-robotrace">
 <nav class="nav"><div class="container nav-inner">
   <a class="brand" href="index.html">← JAY YU-CHE TSAI</a>
-  <div class="nav-links"><a href="index.html#work">Projects</a><a href="index.html#about">About</a><a href="index.html#contact">Contact</a><a href="assets/Jay_Yu-Che_Tsai_Resume.pdf" target="_blank" rel="noopener noreferrer">Resume</a></div>
+  <div class="nav-links"><a href="index.html#work">Projects</a><a href="index.html#about" class="nav-desktop-only">About</a><a href="index.html#contact" class="nav-desktop-only">Contact</a><a href="assets/Jay_Yu-Che_Tsai_Resume.pdf" target="_blank" rel="noopener noreferrer">Resume</a></div>
 </div></nav>
 
 <main class="robotrace-case">
@@ -33,7 +33,22 @@
   </div>
 </header>
 
-<section class="case">
+<div class="case-section-content">
+<div class="case-section-marker" aria-hidden="true"></div>
+<nav class="case-section-nav" aria-label="On this page">
+  <div class="container">
+    <p class="case-section-label" aria-hidden="true">On this page</p>
+    <ul>
+      <li><a href="#gameplay-tuning">Gameplay Tuning</a></li>
+      <li><a href="#encounter-design">Encounter Design</a></li>
+      <li><a href="#camera-tool">Camera Tool</a></li>
+      <li><a href="#gameplay-validation">Gameplay Validation</a></li>
+      <li><a href="#hoop-placement-tools">Hoop Planner</a></li>
+    </ul>
+  </div>
+</nav>
+
+<section id="gameplay-tuning" class="case">
   <div class="container project-overview-grid">
     <div>
       <div class="eyebrow">Flight Boost Hoops</div>
@@ -54,7 +69,7 @@
   </div>
 </section>
 
-<section class="case">
+<section id="encounter-design" class="case">
   <div class="container project-overview-grid">
     <div>
       <div class="eyebrow">Watchman Encounters</div>
@@ -127,12 +142,12 @@
         </div>
       </div>
       <figure class="balanced-case-media hoop-planner-editor">
-        <a class="image-preview-link" href="assets/robotrace-hoop-planner.webp"><img src="assets/robotrace-hoop-planner.webp" width="634" height="1116" alt="Flight Hoop Planner settings and preview results, showing a 4.75-second crossing interval" loading="lazy" decoding="async"></a>
+        <a class="image-preview-link" href="assets/robotrace-hoop-planner.webp" data-preview-title="Flight Hoop Planner"><img src="assets/robotrace-hoop-planner.webp" width="634" height="1116" alt="Flight Hoop Planner settings and preview results, showing a 4.75-second crossing interval" loading="lazy" decoding="async"><span class="preview-expand-icon" aria-hidden="true">⤢</span></a>
         <figcaption>Flight Hoop Planner editor interface.</figcaption>
       </figure>
     </div>
     <figure class="balanced-case-media hoop-planner-scene">
-      <a class="image-preview-link" href="assets/robotrace-hoop-route.webp"><img src="assets/robotrace-hoop-route.webp" width="1288" height="912" alt="Chinatown flight route in Unity with two previewed hoops marked along the guide" loading="lazy" decoding="async"></a>
+      <a class="image-preview-link" href="assets/robotrace-hoop-route.webp" data-preview-title="Chinatown Scene View"><img src="assets/robotrace-hoop-route.webp" width="1288" height="912" alt="Chinatown flight route in Unity with two previewed hoops marked along the guide" loading="lazy" decoding="async"><span class="preview-expand-icon" aria-hidden="true">⤢</span></a>
       <figcaption>Chinatown Scene View showing the flight guide and the two hoops in the planner preview.</figcaption>
     </figure>
     <aside class="hoop-preview-facts" aria-label="Chinatown planner preview">
@@ -146,6 +161,8 @@
     </aside>
   </div>
 </section>
+
+</div>
 
 <section class="project-next"><div class="container project-next-inner">
   <div><div class="eyebrow">Next Project</div><h2>The Unrealtor</h2></div>

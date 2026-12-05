@@ -24,17 +24,16 @@
 <meta name="twitter:image" content="https://jaytsaiportfolio.vercel.app/assets/social-preview.jpg">
 <link rel="stylesheet" href="styles.css">
 </head>
-<body>
+<body class="portfolio-pilot portfolio-home">
 <nav class="nav"><div class="container nav-inner">
   <a class="brand" href="index.html">JAY YU-CHE TSAI</a>
-  <div class="nav-links"><a href="#work">Projects</a><a href="#about">About</a><a href="#contact">Contact</a><a href="assets/Jay_Yu-Che_Tsai_Resume.pdf" target="_blank" rel="noopener noreferrer">Resume</a></div>
+  <div class="nav-links"><a href="#work">Projects</a><a href="#about" class="nav-desktop-only">About</a><a href="#contact" class="nav-desktop-only">Contact</a><a href="assets/Jay_Yu-Che_Tsai_Resume.pdf" target="_blank" rel="noopener noreferrer">Resume</a></div>
 </div></nav>
 
 <header class="home-hero">
   <div class="home-hero-media" aria-hidden="true">
-    <video autoplay muted loop playsinline preload="metadata" poster="assets/unrealtor_home_generated.jpg">
-      <source src="assets/home_unrealtor.mp4" type="video/mp4">
-    </video>
+    <img class="home-hero-poster" src="assets/home-unrealtor-poster.webp" alt="" fetchpriority="high">
+    <video muted loop playsinline preload="none" data-hero-video="assets/home_unrealtor.mp4"></video>
     <div class="home-hero-shade"></div>
   </div>
   <div class="container home-hero-content">
@@ -43,7 +42,10 @@
     <p class="hero-summary">Game designer focused on gameplay systems, meaningful player interactions, and technical implementation.</p>
     <div class="hero-footer">
       <a class="text-link" href="#work">Selected work <span aria-hidden="true">↓</span></a>
-      <span class="hero-project-label">Gameplay: <b>The Unrealtor</b></span>
+      <div class="hero-media-controls">
+        <span class="hero-project-label">Gameplay: <b>The Unrealtor</b></span>
+        <button class="hero-motion-button" type="button" hidden>Pause video</button>
+      </div>
     </div>
   </div>
 </header>
@@ -58,37 +60,37 @@
 
     <div class="project-showcase featured-projects">
       <a class="feature-card" href="robotrace.html">
-        <div class="feature-media"><video autoplay muted loop playsinline preload="metadata" poster="assets/robotrace-hollywood.jpg" aria-hidden="true"><source src="assets/robotrace-preview.mp4" type="video/mp4"></video></div>
+        <div class="feature-media"><img src="assets/robotrace-hollywood.jpg" alt="" loading="lazy" decoding="async"><video muted loop playsinline preload="none" aria-hidden="true" data-project-preview="assets/robotrace-preview.mp4"></video></div>
         <div class="feature-info compact">
           <div class="card-kicker">Professional Experience · Unity · Racing</div>
-          <h3>RobotRace</h3>
+          <div class="feature-title"><h3>RobotRace</h3><span class="feature-arrow" aria-hidden="true">→</span></div>
           <p>An arcade racer where players switch between ground and flight modes to navigate shortcuts, collect boosts, and dodge trackside hazards.</p>
           <div class="project-disciplines">Gameplay Tuning · Encounter Implementation · Designer Tools</div>
         </div>
       </a>
       <a class="feature-card" href="unrealtor.html">
-        <div class="feature-media"><img src="assets/unrealtor_home_generated.jpg" alt="The Unrealtor impossible-architecture living room" loading="lazy" decoding="async"></div>
+        <div class="feature-media"><img src="assets/unrealtor_split_screen.webp" alt="" loading="lazy" decoding="async"><video muted loop playsinline preload="none" aria-hidden="true" data-project-preview="assets/home_unrealtor.mp4"></video></div>
         <div class="feature-info compact">
           <div class="card-kicker">USC Capstone · Unity · Local Co-op</div>
-          <h3>The Unrealtor</h3>
+          <div class="feature-title"><h3>The Unrealtor</h3><span class="feature-arrow" aria-hidden="true">→</span></div>
           <p>A split-screen puzzle game about combining fragmented objects through perspective, communication, and spatial reasoning.</p>
           <div class="project-disciplines">Puzzle Design · Level Design · Systems Design</div>
         </div>
       </a>
       <a class="feature-card" href="whispers.html">
-        <div class="feature-media"><video autoplay muted loop playsinline preload="metadata" aria-hidden="true"><source src="assets/home_whispers.mp4" type="video/mp4"></video></div>
+        <div class="feature-media"><img src="assets/home-whispers-poster.webp" alt="" loading="lazy" decoding="async"><video muted loop playsinline preload="none" aria-hidden="true" data-project-preview="assets/home_whispers.mp4"></video></div>
         <div class="feature-info compact">
           <div class="card-kicker">Unreal Engine · 2.5D Action</div>
-          <h3>Whispers from the Deep</h3>
+          <div class="feature-title"><h3>Whispers from the Deep</h3><span class="feature-arrow" aria-hidden="true">→</span></div>
           <p>A 2.5D action game where players compose spells in real time to adapt to different combat situations.</p>
           <div class="project-disciplines">Combat Design · Level Design · UX Design</div>
         </div>
       </a>
       <a class="feature-card" href="typomancers.html">
-        <div class="feature-media"><video autoplay muted loop playsinline preload="metadata" aria-hidden="true"><source src="assets/home_typomancers.mp4" type="video/mp4"></video></div>
+        <div class="feature-media"><img src="assets/typomancers_gameplay.jpg" alt="" loading="lazy" decoding="async"><video muted loop playsinline preload="none" aria-hidden="true" data-project-preview="assets/home_typomancers.mp4"></video></div>
         <div class="feature-info compact">
           <div class="card-kicker">Unity · Co-op Typing Roguelike</div>
-          <h3>Typomancers</h3>
+          <div class="feature-title"><h3>Typomancers</h3><span class="feature-arrow" aria-hidden="true">→</span></div>
           <p>A cooperative roguelike where players type to cast abilities and combine distinct class roles to survive.</p>
           <div class="project-disciplines">Class Design · Combat Design · Gameplay Implementation</div>
         </div>
@@ -124,7 +126,7 @@
     <div class="more-work-grid">
       <article class="more-work-card">
         <div class="more-work-media">
-          <a class="image-preview-link" href="assets/mixed_reality_homepage.jpg"><img src="assets/mixed_reality_homepage.jpg" alt="Mixed Reality Game split-screen gameplay" loading="lazy" decoding="async"></a>
+          <a class="image-preview-link" href="assets/mixed_reality_homepage.jpg" data-preview-title="Mixed Reality gameplay"><img src="assets/mixed_reality_homepage.jpg" alt="Mixed Reality Game split-screen gameplay" loading="lazy" decoding="async"><span class="preview-expand-icon" aria-hidden="true">⤢</span></a>
         </div>
         <div class="more-work-body">
           <div class="card-kicker">Unreal · OSC · Arduino · Co-op</div>
@@ -136,7 +138,7 @@
 
       <article class="more-work-card">
         <div class="more-work-media">
-          <a class="image-preview-link" href="assets/loot_homepage.jpg"><img src="assets/loot_homepage.jpg" alt="LOOT board game prototype" loading="lazy" decoding="async"></a>
+          <a class="image-preview-link" href="assets/loot_homepage.jpg" data-preview-title="LOOT! prototype"><img src="assets/loot_homepage.jpg" alt="LOOT board game prototype" loading="lazy" decoding="async"><span class="preview-expand-icon" aria-hidden="true">⤢</span></a>
         </div>
         <div class="more-work-body">
           <div class="card-kicker">Board Game · Systems / Combat / Encounter Design</div>
