@@ -57,7 +57,7 @@
     </div>
     <div class="overview-copy">
       <p>The Unrealtor is a local cooperative puzzle game built by a team of roughly 30. Two players share the same strange house but view the world through separate split-screen perspectives, creating puzzles around what each player sees and how they communicate.</p>
-      <p>My work focused on designing perspective-based puzzles, refining level progression, and implementing the screen-space alignment system that supports the game's core cooperative mechanic. I also redesigned environments to improve puzzle readability and reduce unnecessary backtracking.</p>
+      <p>I designed and implemented perspective-based cooperative puzzles in Unity using our team's existing alignment tool. I also refined puzzle placement, environmental readability, and level progression through playtesting, including layout changes to reduce unnecessary backtracking.</p>
       <div class="project-facts">
         <div><span>Engine</span><strong>Unity</strong></div>
         <div><span>Team</span><strong>~30</strong></div>
@@ -127,8 +127,8 @@
     <div class="extinguisher-visual"><a class="image-preview-link" href="assets/unrealtor_extinguisher_progression.webp" data-preview-title="Extinguisher puzzle progression"><img src="assets/unrealtor_extinguisher_progression.webp" alt="Extinguisher puzzle progression from scattered fragments to two aligned halves and a completed extinguisher" loading="lazy" decoding="async" width="1380" height="363"><span class="preview-expand-icon" aria-hidden="true">⤢</span></a></div>
     <div class="case-study-layout extinguisher-copy-layout">
       <div class="case-study-copy">
-        <p>A fire blocks progression, but the extinguisher is not presented as a complete object. Each half is made from scattered pieces that initially read as visual noise.</p>
-        <p>Players move around the fragments until they discover an angle where the pieces align into a recognizable half. Each player finds one half, communicates their view, and then both align the two halves at the split-screen boundary.</p>
+        <p>A fire blocks progression. I designed the original extinguisher puzzle to add a layer of perspective-based reasoning. Before matching the two halves, players first need to find a viewpoint where scattered fragments form a coherent silhouette. They then communicate what they see and bring the halves together at the split-screen seam.</p>
+        <p>I refined the puzzle concept through playtesting. Another designer later reintroduced the puzzle and placed it in the final level.</p>
         <div class="case-study-callouts">
           <div><strong>Discovery through movement</strong><span>Perspective is part of solving the puzzle, not just observing it.</span></div>
           <div><strong>Communication</strong><span>Both players need to examine their pieces and coordinate the final alignment.</span></div>
@@ -136,18 +136,18 @@
         </div>
       </div>
       <div class="system-panel">
-        <div class="card-kicker">Alignment System</div>
-        <h3>Matching projections in screen space.</h3>
-        <p>I implemented a quad-based alignment check for each puzzle half. Transform matrices convert the quad vertices into screen-space positions, then the system compares the two projected shapes using configurable thresholds.</p>
+        <div class="card-kicker">Alignment Tool</div>
+        <h3>Turning Perspective Matching into Playable Puzzles</h3>
+        <p>I used our team's quad alignment tool to turn puzzle concepts into playable interactions, configuring puzzle objects and designing challenges around the perspectives players needed to discover together.</p>
+        <p>Developed by a teammate, the tool projects the inner edge of each puzzle quad into screen space. It evaluates the edges against the split-screen seam and their midpoints against the screen's center height, within configurable tolerances and alongside additional player positioning and viewing conditions.</p>
+        <p>Throughout production, I provided feedback on the tool's functionality and helped guide its improvement based on puzzle design and implementation needs.</p>
         <figure class="alignment-diagram">
-          <div class="alignment-panels">
-            <div><strong>Player A camera</strong><svg viewBox="0 0 108 100" aria-hidden="true"><rect x="2" y="2" width="104" height="96" rx="5"></rect><polygon class="quad-a" points="24,28 76,23 82,70 30,76"></polygon></svg></div>
-            <div><strong>Player B camera</strong><svg viewBox="0 0 108 100" aria-hidden="true"><rect x="2" y="2" width="104" height="96" rx="5"></rect><polygon class="quad-b" points="30,25 80,30 77,76 25,70"></polygon></svg></div>
-            <div class="alignment-match"><strong>Compare in screen space</strong><svg viewBox="0 0 108 100" role="img" aria-label="Overlaid quads with lines joining corresponding projected corners"><rect x="2" y="2" width="104" height="96" rx="5"></rect><polygon class="quad-a" points="24,28 76,23 82,70 30,76"></polygon><polygon class="quad-b" points="30,25 80,30 77,76 25,70"></polygon><line x1="24" y1="28" x2="30" y2="25"></line><circle cx="24" cy="28" r="2"></circle><circle cx="30" cy="25" r="2"></circle><line x1="76" y1="23" x2="80" y2="30"></line><circle cx="76" cy="23" r="2"></circle><circle cx="80" cy="30" r="2"></circle><line x1="82" y1="70" x2="77" y2="76"></line><circle cx="82" cy="70" r="2"></circle><circle cx="77" cy="76" r="2"></circle><line x1="30" y1="76" x2="25" y2="70"></line><circle cx="30" cy="76" r="2"></circle><circle cx="25" cy="70" r="2"></circle></svg></div>
-          </div>
-          <figcaption>Each puzzle half has a quad projected through its player's camera. The check compares corresponding corners and accepts the match when the configured tolerances and both players' conditions are met.</figcaption>
+          <a class="image-preview-link" href="assets/unrealtor_quad_alignment.svg" data-preview-title="Quad alignment schematic">
+            <img src="assets/unrealtor_quad_alignment.svg" width="860" height="733" loading="lazy" decoding="async" alt="Two side-by-side player viewports, each with a quad. Circles mark the two endpoints of each inner edge inside the horizontal tolerance band at the split-screen seam. Diamonds mark the two edge midpoints inside the vertical tolerance band at screen center height. Schematic with exaggerated tolerances.">
+            <span class="preview-expand-icon" aria-hidden="true">⤢</span>
+          </a>
+          <figcaption>Each player brings their puzzle half toward the center seam. The tool checks each inner-edge endpoint horizontally against the seam and each edge midpoint vertically against the screen's center height, within the puzzle's configured tolerances.</figcaption>
         </figure>
-        <p>Both projected shapes must be close enough in position and size, and near the center of their respective screens.</p>
       </div>
     </div>
   </div>

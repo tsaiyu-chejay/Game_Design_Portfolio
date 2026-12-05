@@ -551,15 +551,8 @@ html:has(.image-preview-dialog[open]){overflow:hidden}
 .robotrace-case .hoop-preview-facts dd{margin:3px 0 0;font-size:1.2rem;font-weight:600;font-variant-numeric:tabular-nums}
 .robotrace-case .hoop-preview-facts p{max-width:68ch;color:var(--muted);margin:12px 0 0}
 .alignment-diagram{margin:18px 0}
-.alignment-panels{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
-.alignment-panels strong{display:block;min-height:2.7em;font-size:.75rem;line-height:1.3}
-.alignment-panels svg{display:block;width:100%;height:auto}
-.alignment-panels rect{fill:#171717;stroke:#4b4b4b}
-.alignment-panels polygon{fill:none;stroke-width:2.5;stroke-linejoin:round}
-.alignment-panels .quad-a{stroke:#b8d2e8}
-.alignment-panels .quad-b{stroke:#e1c398;stroke-dasharray:5 2}
-.alignment-panels line{stroke:#eee;stroke-width:1.3}
-.alignment-panels circle{fill:#eee}
+.alignment-diagram .image-preview-link{border:1px solid var(--line);border-radius:4px}
+.alignment-diagram img{display:block;width:100%;height:auto}
 .alignment-diagram figcaption{color:var(--muted);font-size:.875rem;margin-top:10px}
 .typo-synergy-case .balanced-case-copy h2{max-width:18ch}
 .typo-synergy-case .class-synergy{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:12px;align-items:start}
@@ -572,8 +565,7 @@ html:has(.image-preview-dialog[open]){overflow:hidden}
 @media(max-width:420px){
   .robotrace-case .hoop-preview-facts dl{grid-template-columns:1fr}
   .robotrace-case .hoop-preview-facts dl>div+div{border-top:1px solid var(--line)}
-  .alignment-panels{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .alignment-match{grid-column:1/-1;width:50%;justify-self:center}
+  .extinguisher-copy-layout .system-panel{padding:20px}
 }
 
 @media(max-width:600px){
@@ -634,6 +626,7 @@ html:has(.image-preview-dialog[open]){overflow:hidden}
   width:30px;height:30px;border:1px solid #aaa8a3;border-radius:4px;background:#141312ed;
   color:var(--text);font-size:19px;line-height:1;pointer-events:none
 }
+.portfolio-pilot .alignment-diagram .preview-expand-icon{top:15%}
 @media(hover:hover) and (pointer:fine){
   .portfolio-pilot .preview-expand-icon{opacity:0;transition:opacity .15s ease}
   .portfolio-pilot .image-preview-link:is(:hover,:focus-visible) .preview-expand-icon{opacity:1}
@@ -788,3 +781,8 @@ html:has(.image-preview-dialog[open]){overflow:hidden}
 }
 
 .portfolio-case{--case-reading-offset:26px}
+
+.portfolio-robotrace .project-hero-redesign .lead{margin-bottom:10px}
+.portfolio-robotrace .robotrace-contribution{max-width:70ch;color:var(--body-copy);margin:0;font-size:clamp(16px,1.55vw,19px)}
+@media(min-width:1100px){.portfolio-case .typo-facts{grid-template-columns:repeat(5,minmax(0,1fr))}}
+@media(min-width:601px) and (max-width:1099px){.portfolio-case .typo-facts{grid-template-columns:repeat(3,minmax(0,1fr))}}

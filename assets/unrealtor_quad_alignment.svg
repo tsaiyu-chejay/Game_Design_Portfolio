@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="733" viewBox="0 0 860 733" role="img" aria-labelledby="title description">
+  <title id="title">Split-screen quad alignment schematic</title>
+  <desc id="description">The player viewports meet at a vertical seam. The two inner-edge endpoints of each quad lie in the seam's horizontal tolerance band. Each inner-edge midpoint lies in the vertical tolerance band around the shared center height. Tolerances are exaggerated.</desc>
+  <defs>
+    <pattern id="height-tolerance" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <path d="M0 0v12" stroke="#e1c398" stroke-opacity=".30" stroke-width="3"/>
+    </pattern>
+  </defs>
+  <rect width="860" height="733" fill="#141312"/>
+
+  <g font-family="system-ui, sans-serif" font-size="43" font-weight="650" text-anchor="middle">
+    <text x="227" y="65" fill="#b8d2e8">Player A view</text>
+    <text x="633" y="65" fill="#e1c398">Player B view</text>
+  </g>
+
+  <g aria-hidden="true">
+    <!-- Equal viewports, centered guides, and an example with different left and right tolerances. -->
+    <path d="M24 92h406v360H24z" fill="#202729"/>
+    <path d="M430 92h406v360H430z" fill="#2a2420"/>
+    <rect x="372" y="92" width="108" height="360" fill="#91b8aa" fill-opacity=".25"/>
+    <path d="M372 92v360m108-360v360" stroke="#91b8aa" stroke-width="2" stroke-opacity=".65"/>
+    <rect x="24" y="241" width="812" height="62" fill="#e1c398" fill-opacity=".08"/>
+    <rect x="24" y="241" width="812" height="62" fill="url(#height-tolerance)"/>
+    <path d="M24 272h812" stroke="#e1c398" stroke-width="3" stroke-dasharray="9 8"/>
+    <rect x="24" y="92" width="812" height="360" fill="none" stroke="#6c6a64" stroke-width="3"/>
+    <path d="M430 92v376" stroke="#f0eeea" stroke-width="4"/>
+
+    <!-- Only the edges facing the seam receive endpoints and midpoint markers. -->
+    <polygon points="112,181 391,161 408,355 150,391" fill="#b8d2e8" fill-opacity=".09" stroke="#b8d2e8" stroke-width="4" stroke-linejoin="round"/>
+    <polygon points="467,190 731,211 764,402 451,382" fill="#e1c398" fill-opacity=".09" stroke="#e1c398" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M391 161l17 194" stroke="#b8d2e8" stroke-width="9"/>
+    <path d="M467 190l-16 192" stroke="#e1c398" stroke-width="9"/>
+    <g stroke="#141312" stroke-width="3">
+      <circle cx="391" cy="161" r="10" fill="#b8d2e8"/>
+      <circle cx="408" cy="355" r="10" fill="#b8d2e8"/>
+      <circle cx="467" cy="190" r="10" fill="#e1c398"/>
+      <circle cx="451" cy="382" r="10" fill="#e1c398"/>
+      <path d="M399.5 244l14 14-14 14-14-14z" fill="#b8d2e8"/>
+      <path d="M459 272l14 14-14 14-14-14z" fill="#e1c398"/>
+    </g>
+  </g>
+
+  <text x="430" y="509" fill="#f0eeea" font-family="system-ui, sans-serif" font-size="41" font-weight="650" text-anchor="middle">Split-screen seam</text>
+
+  <g fill="#f0eeea" font-family="system-ui, sans-serif" font-size="42">
+    <path d="M34 555h35" stroke="#b8d2e8" stroke-width="8"/>
+    <text x="85" y="567">Inner edge</text>
+    <rect x="445" y="543" width="36" height="24" fill="#91b8aa" fill-opacity=".38" stroke="#91b8aa" stroke-width="2"/>
+    <text x="499" y="567">Seam tolerance</text>
+
+    <circle cx="51" cy="604" r="10" fill="#f0eeea"/>
+    <text x="85" y="616">Edge endpoint</text>
+    <rect x="445" y="592" width="36" height="24" fill="url(#height-tolerance)" stroke="#e1c398" stroke-width="2"/>
+    <text x="499" y="616">Height tolerance</text>
+
+    <path d="M51 639l14 14-14 14-14-14z" fill="#f0eeea"/>
+    <text x="85" y="665">Edge midpoint</text>
+    <path d="M445 653h36" stroke="#e1c398" stroke-width="3" stroke-dasharray="9 8"/>
+    <text x="499" y="665">Center height</text>
+  </g>
+  <text x="430" y="712" fill="#aaa8a3" font-family="system-ui, sans-serif" font-size="39" text-anchor="middle">Schematic · Exaggerated tolerances</text>
+</svg>
