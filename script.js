@@ -37,27 +37,34 @@ if (autoplayVideos.length && 'IntersectionObserver' in window) {
   updateAutoplay();
 }
 
-const hoopImagePreview = document.querySelector('#hoop-placement-tools .hoop-image-preview');
-if (hoopImagePreview && typeof hoopImagePreview.showModal === 'function') {
-  const previewImage = hoopImagePreview.querySelector('.hoop-preview-image');
-  const closePreview = hoopImagePreview.querySelector('.hoop-preview-close');
+const imagePreviewLinks = document.querySelectorAll('.image-preview-link');
+const imagePreview = document.createElement('dialog');
+if (imagePreviewLinks.length && typeof imagePreview.showModal === 'function') {
+  imagePreview.className = 'image-preview-dialog';
+  imagePreview.setAttribute('aria-label', 'Image preview');
+  imagePreview.innerHTML = `
+    <button type="button" class="image-preview-close" aria-label="Close image preview" autofocus>×</button>
+    <img class="image-preview-image" alt="">
+  `;
+  document.body.append(imagePreview);
 
-  document.querySelectorAll('#hoop-placement-tools .hoop-image-link').forEach(link => {
+  const previewImage = imagePreview.querySelector('.image-preview-image');
+  const closePreview = imagePreview.querySelector('.image-preview-close');
+
+  imagePreviewLinks.forEach(link => {
     link.setAttribute('aria-haspopup', 'dialog');
     link.addEventListener('click', event => {
       if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
       event.preventDefault();
       const thumbnail = link.querySelector('img');
       previewImage.alt = thumbnail.alt;
-      previewImage.width = thumbnail.naturalWidth || Number(thumbnail.getAttribute('width'));
-      previewImage.height = thumbnail.naturalHeight || Number(thumbnail.getAttribute('height'));
       previewImage.src = link.href;
-      hoopImagePreview.showModal();
+      imagePreview.showModal();
     });
   });
 
-  closePreview.addEventListener('click', () => hoopImagePreview.close());
-  hoopImagePreview.addEventListener('click', event => {
-    if (event.target === hoopImagePreview) hoopImagePreview.close();
+  closePreview.addEventListener('click', () => imagePreview.close());
+  imagePreview.addEventListener('click', event => {
+    if (event.target === imagePreview) imagePreview.close();
   });
 }
